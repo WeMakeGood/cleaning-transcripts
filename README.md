@@ -10,6 +10,8 @@ Maintained by [Make Good](https://wemakegood.org).
 
 Cleans raw dictation and meeting transcripts into readable paragraph form while preserving the speaker's original wording, order, and meaning. It fixes transcription errors, removes fillers (um, ah, "you know"), and merges fragmented speaker blocks into paragraphs. Uncertain corrections — mishearing of proper nouns, ambiguous words, anything that changes meaning — are flagged for your review rather than guessed at silently.
 
+For multi-speaker transcripts, speaker labels and turn boundaries are preserved exactly as transcribed — text is never merged across a speaker change, and an apparently misattributed turn is flagged for you rather than reassigned.
+
 It does **not** summarize, restructure, or extract from the transcript. The output is the speaker's own words, corrected — not a new document derived from them. For summaries, minutes, or action items, use `generating-meeting-reports`; for research synthesis, use `synthesizing-interviews`.
 
 ## When Claude Code activates this skill

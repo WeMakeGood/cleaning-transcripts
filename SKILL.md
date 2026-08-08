@@ -66,9 +66,10 @@ Progress:
 While reading, note:
 - Recurring proper nouns, tool names, product names, and organization names — these are the most common transcription casualties and the most important to get right.
 - The speaker's structure: where each point begins and ends, so paragraph breaks follow the speaker's thought, not an arbitrary rhythm.
+- Who is speaking, and where the turns change — so merges stay inside a single speaker's turn.
 - Passages that are garbled beyond confident repair, so you can flag rather than fabricate.
 
-**GATE:** Before proceeding, confirm internally: "I have read the full transcript and noted the recurring proper nouns and any unrecoverable passages." (When delivering as a file or artifact, write this line; when delivering inline, verify silently and do not output it.)
+**GATE:** Before proceeding, write this line in your thinking — not in your response to the user: "I have read the full transcript and noted the recurring proper nouns, the speakers present, and any unrecoverable passages." Do not begin editing until you have written it.
 </phase_read>
 
 <phase_clean>
@@ -91,13 +92,19 @@ Work through the transcript making three kinds of edits. **Classify each edit be
 - Anything where the repair changes the meaning of the sentence — for example, a mis-transcribed word that, corrected one way vs. another, says something different about what the speaker meant.
 - For these: insert your best-guess correction into the cleaned text so it reads naturally, and record each one for the Phase 4 report with your confidence and what the guess rests on.
 
+**Speaker attribution — when the transcript has more than one speaker:**
+- Merge blocks only within a single speaker's turn. Never join text across a speaker change: attributing one person's words to another is the most serious form of rewriting this skill can commit, and unlike a garbled word it leaves no trace for the reader to catch.
+- Preserve every speaker label and turn boundary as the transcription gives them, including short interjections ("Right." "Mm-hm.") — a turn that looks like noise is still evidence of who was in the room and when they spoke.
+- If a turn appears misattributed — the content clearly belongs to the previous speaker, or one person's sentence is split across two labels — treat it as an uncertain repair. Leave the labels as transcribed and flag it in Phase 4. Do not reassign the turn yourself; you are inferring from content what the diarization asserts directly.
+
 **Do not:**
+- Do not merge, drop, reorder, or reassign speaker turns.
 - Do not delete content because it seems repetitive or tangential. Repetition the speaker chose stays.
 - Do not reorder points to "flow better."
 - Do not add transitions, framing, or connective sentences the speaker didn't say.
 - Do not upgrade vocabulary or tighten phrasing for style.
 
-**GATE:** Before proceeding, confirm: "Every uncertain repair I made is recorded for the Phase 4 report." (Write this line for file/artifact delivery; verify silently for inline.)
+**GATE:** Before proceeding, write this line in your thinking — not in your response to the user: "Every uncertain repair I made is recorded for the Phase 4 report, and no text was merged across a speaker change." Do not proceed until you have written it.
 </phase_clean>
 
 <phase_verify>
@@ -109,10 +116,11 @@ Check:
 - **Order preserved:** Every point appears in the same sequence as the original.
 - **Nothing dropped:** No substantive content was removed under the guise of filler removal. (Filler words gone — yes. Whole thoughts gone — no.)
 - **Nothing added:** No sentence exists in the clean version that the speaker did not say in some form.
+- **Attribution intact:** Every speaker turn belongs to the speaker the transcription assigned it to, and no paragraph spans a speaker change.
 - **Meaning intact:** Each repaired sentence still means what the original meant (or, for meaning-affecting uncertain repairs, is flagged).
 - **All uncertain repairs captured:** Every guess is in your Phase 4 list.
 
-**GATE:** Before delivering, confirm: "Verified: order preserved, nothing substantive dropped or added, and all uncertain repairs are flagged." (Write this line for file/artifact delivery; verify silently for inline.)
+**GATE:** Before delivering, write this line in your thinking — not in your response to the user: "Verified: order preserved, attribution intact, nothing substantive dropped or added, and all uncertain repairs are flagged." Do not deliver until you have written it.
 </phase_verify>
 
 <phase_deliver>
@@ -131,6 +139,8 @@ If there were no uncertain repairs, say so briefly rather than padding the respo
 
 This skill **preserves and repairs** the original text. If the user wants the transcript *turned into something else* — a summary, meeting minutes with action items, an interview synthesis, a report — that is a different skill (e.g., generating-meeting-reports, synthesizing-interviews). Cleaning produces the speaker's own words, corrected; those skills produce a new document derived from the transcript. If a request is ambiguous between the two ("can you clean this up and pull out the key points?"), do the cleanup this skill covers and ask before restructuring.
 
+If the user asks for something the Critical Rules forbid — tightening the rambling parts, cutting repetition, making it flow better — do not silently comply and do not simply refuse. Name which part of the request falls outside a cleanup, deliver the cleaned transcript, and offer the condensing as a separate pass on top of it. That way the preserved version still exists, and the user can compare it against whatever they asked for. If they confirm they want the tightened version instead, that is their call to make with the tradeoff visible.
+
 <failed_attempts>
 What DOESN'T work:
 
@@ -139,6 +149,7 @@ What DOESN'T work:
 - **Fixing proper nouns silently:** A wrong-but-plausible organization or tool name that slips through unflagged is worse than an obvious garble, because no one catches it. Every unverifiable proper-noun repair gets flagged.
 - **Dropping "unimportant" specifics:** The specifics are usually the point. Named tools, numbers, and examples stay exactly as the speaker gave them (corrected for transcription, not removed).
 - **Reordering for flow:** The speaker's order is data. Keep it.
+- **Tidying up speaker turns:** Merging a short "Right." into the previous speaker's paragraph, or joining a sentence that spans a turn change, reads as harmless formatting. It puts words in someone's mouth, and the cleaned version gives no sign it happened.
 - **Putting correction flags inside the file:** The deliverable should read cleanly. Flags go in the chat response.
 </failed_attempts>
 
